@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import ProtectedRoute     from './components/ProtectedRoute'
+import PublicRoute        from './components/PublicRoute'
 import RoleRoute          from './components/RoleRoute'
 import AppLayout          from './components/AppLayout'
 import LoginPage          from './features/auth/LoginPage'
@@ -12,9 +13,9 @@ import UsersPage          from './features/users/UsersPage'
 import ActivityLogsPage   from './features/activity-logs/ActivityLogsPage'
 
 const router = createBrowserRouter([
-  { path: '/login',                  element: <LoginPage /> },
-  { path: '/signup',                 element: <SignupPage /> },
-  { path: '/forgot-password',        element: <ForgotPasswordPage /> },
+  { path: '/login',                  element: <PublicRoute><LoginPage /></PublicRoute> },
+  { path: '/signup',                 element: <PublicRoute><SignupPage /></PublicRoute> },
+  { path: '/forgot-password',        element: <PublicRoute><ForgotPasswordPage /></PublicRoute> },
   { path: '/reset-password/:token',  element: <ResetPasswordPage /> },
   {
     element: <ProtectedRoute><AppLayout /></ProtectedRoute>,
